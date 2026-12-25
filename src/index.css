@@ -1,0 +1,173 @@
+@import 'tailwindcss';
+@font-face {
+  font-family: 'Peyda';
+  src: url('./assets/peyda.woff2') format('woff2');
+  font-weight: 100 950;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --caption-size: 13px;
+  --label-size: 14px;
+  --control-size: 15px;
+  --body-size: 16px;
+  --title-size: 18px;
+  --ink: #211b16;
+  --gold: #e5c494;
+  --paper: #fcf9f4;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    var(--body-size)/1.8 'Peyda',
+    Tahoma,
+    sans-serif;
+  scroll-padding-top: 130px;
+}
+@media (min-width: 1001px) {
+  :root {
+    --caption-size: 16px;
+    --label-size: 17px;
+    --control-size: 18px;
+    --body-size: clamp(18px, 1.32vw, 21px);
+    --title-size: clamp(21px, 1.55vw, 25px);
+  }
+  :is(header nav, .tools, .btn, .plain, .card h3) {
+    font-weight: 500;
+  }
+}
+body {
+  margin: 0;
+}
+svg {
+  display: inline;
+  stroke-width: 1.55;
+}
+button,
+a {
+  cursor: pointer;
+  transition:
+    color 0.25s,
+    background 0.25s;
+}
+button {
+  min-height: 44px;
+  min-width: 44px;
+}
+:focus-visible {
+  outline: 2px solid #ba813b;
+  outline-offset: 3px;
+}
+h1,
+h2 {
+  font-weight: 600;
+  line-height: 1.55;
+}
+h1 {
+  font-size: clamp(29px, 3vw, 48px);
+}
+h2 {
+  font-size: clamp(23px, 2.4vw, 42px);
+  margin-bottom: 28px;
+}
+p {
+  line-height: 2;
+}
+.wrap {
+  width: 90%;
+  max-width: 1480px;
+  margin: auto;
+}
+.section {
+  padding-block: clamp(42px, 5vw, 86px);
+}
+.row,
+.actions,
+.btn,
+.plain,
+.rate,
+.controls,
+.scroll,
+.center,
+.tools,
+.tools a,
+header nav,
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.row {
+  justify-content: space-between;
+  margin-bottom: 26px;
+}
+.row h2 {
+  margin: 0;
+}
+.btn,
+.plain {
+  display: inline-flex;
+  font-size: var(--control-size);
+  justify-content: center;
+  gap: 24px;
+  padding: 13px 27px;
+  background: var(--ink);
+  color: white;
+}
+.plain {
+  background: none;
+  color: inherit;
+  padding: 6px 0;
+  border-bottom: 1px solid;
+  gap: 13px;
+}
+.btn:hover {
+  background: #916937;
+}
+.plain:hover,
+nav a:hover,
+footer a:hover {
+  color: #b88b50;
+}
+.btn svg,
+.plain svg {
+  transition: transform 0.3s;
+}
+:is(.btn, .plain):hover svg {
+  transform: translateX(-4px);
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.btn, .plain):hover svg,
+  .card:is(:hover, :focus-visible) img + img {
+    transform: none;
+  }
+  *,
+  *::after,
+  *::before {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Translate separately so the pointer tilt and spring transforms stay responsive. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal='pending']:not(:focus-within) {
+    opacity: 0.32;
+    translate: 0 24px;
+  }
+
+  [data-reveal='visible'] {
+    animation: reveal 720ms cubic-bezier(0.22, 0.7, 0.3, 1) var(--reveal-delay)
+      backwards;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0.32;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
