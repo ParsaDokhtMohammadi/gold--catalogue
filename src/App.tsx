@@ -88,7 +88,7 @@ function Layout() {
             <Share key={pathname + search} />
           </div>
         </Stagger>
-        <a dir="ltr" href="https://parsaweb.vercel.app">
+        <a dir="ltr" href="https://www.parsadm.ir">
           Developed by Parsa Dokhtmohammadi
         </a>
       </footer>
